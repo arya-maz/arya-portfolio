@@ -5,8 +5,9 @@ import { publicYouTubeVideos } from '../data/youtube';
 const posts = [
   ...linkedinPosts.map(post => ({ ...post, platform: 'linkedin' as const })),
   ...publicYouTubeVideos.map(video => ({ ...video, platform: 'youtube' as const })),
-].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 10);
+].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0, 10);
 const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const formatPostDate = (publishedAt: string) => dateFormat.format(new Date(publishedAt.slice(0, 10)));
 ---
 <section class="feed" aria-labelledby="feed-heading">
   <h2 id="feed-heading" class="feed-heading">Feed</h2>
@@ -14,7 +15,7 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZon
     <ol class="feed-posts">
       {posts.map(post => <li>
         {post.platform === 'youtube' ? <>
-          <p class="post-caption">Uploaded a video to YouTube on <time datetime={post.publishedAt}>{dateFormat.format(new Date(post.publishedAt))}</time>:</p>
+          <p class="post-caption">Uploaded a video to YouTube on <time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>:</p>
           <iframe
             class="post-embed youtube-embed"
             src={`https://www.youtube-nocookie.com/embed/${post.id}?playsinline=1`}
@@ -25,11 +26,11 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZon
             allowfullscreen
           ></iframe>
         </> : post.embed ? <>
-          <p class="post-caption">Posted on LinkedIn on <time datetime={post.publishedAt}>{dateFormat.format(new Date(post.publishedAt))}</time>:</p>
+          <p class="post-caption">Posted on LinkedIn on <time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>:</p>
           <iframe
             class="post-embed"
             src={post.embed.src}
-            title={`LinkedIn post from ${dateFormat.format(new Date(post.publishedAt))}`}
+            title={`LinkedIn post from ${formatPostDate(post.publishedAt)}`}
             width="504"
             height={post.embed.height ?? 480}
             loading="lazy"
@@ -37,7 +38,7 @@ const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZon
             allowfullscreen
           ></iframe>
         </> : <article>
-          <time datetime={post.publishedAt}>{dateFormat.format(new Date(post.publishedAt))}</time>
+          <time datetime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
           <p class="post-text">{post.text}</p>
           {post.image && <img class="post-image" src={post.image.src} alt={post.image.alt} loading="lazy" />}
         </article>}

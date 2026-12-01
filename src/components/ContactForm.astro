@@ -1,6 +1,7 @@
 ---
 const candidate = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim() || '';
-const endpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(candidate) ? candidate : '';
+const productionEndpoint = "https://formspree.io/f/xdeawpgl";
+const endpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(candidate) ? candidate : import.meta.env.PROD ? productionEndpoint : '';
 ---
 <section class="contact-box" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Contact me</h2>
@@ -13,7 +14,7 @@ const endpoint = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(candidate) ? 
     <label>Message<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
     <div class="sr-only" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
     <button type="submit" disabled={!endpoint}>Send message</button>
-    <p class="contact-status" role="status" aria-live="polite">{!endpoint}</p>
+    <p class="contact-status" role="status" aria-live="polite">{endpoint ? '' : 'The contact form is currently unavailable.'}</p>
   </form>
 </section>
 <style>
