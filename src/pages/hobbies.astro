@@ -25,11 +25,11 @@ function paragraphParts(text: string) {
   <div class="hobbies-feed">
     {hobbyPosts.map(post => <>
       {post.type === 'text' ? <article class="text-post" aria-labelledby={`${post.id}-title`}>
-        <h2 id={`${post.id}-title`}>{post.title}</h2>
+        <h2 id={`${post.id}-title`}><span class="title-field">{post.title}</span></h2>
         <div class="post-copy">{post.paragraphs.map(paragraph => <p>{paragraphParts(paragraph).map(part => part.href ? <a class="paragraph-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text)}</p>)}</div>
       </article> : <article class:list={['media-row', { 'image-left': post.mediaSide !== 'right' }]} aria-labelledby={`${post.id}-title`}>
         <div class="post-gallery"><MediaGallery items={post.media} title={post.title} id={post.id} /></div>
-        <div class="row-copy"><h2 id={`${post.id}-title`}>{post.title}</h2>{post.paragraphs.map(paragraph => <p>{paragraphParts(paragraph).map(part => part.href ? <a class="paragraph-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text)}</p>)}</div>
+        <div class="row-copy"><h2 id={`${post.id}-title`}><span class="title-field">{post.title}</span></h2>{post.paragraphs.map(paragraph => <p>{paragraphParts(paragraph).map(part => part.href ? <a class="paragraph-link" href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text)}</p>)}</div>
       </article>}
       <hr />
     </>)}

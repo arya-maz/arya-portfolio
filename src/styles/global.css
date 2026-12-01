@@ -75,6 +75,16 @@ img { display: block; }
   border-bottom: 1px solid var(--line);
 }
 
+.title-field {
+  display: inline-block;
+  max-width: 100%;
+  padding: .25rem var(--space-3);
+  border: 1px solid var(--line-bright);
+  border-radius: var(--radius-control);
+  background: var(--surface-deep);
+  box-shadow: inset 0 2px 7px rgb(0 0 0 / 26%);
+}
+
 .project-list, .experience-list, .hobbies-feed {
   display: flex;
   flex-direction: column;

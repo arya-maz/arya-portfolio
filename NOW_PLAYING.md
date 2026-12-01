@@ -18,3 +18,7 @@ Run `npm run dev` as usual (follow AGENTS.md for background server management). 
 ## Behavior
 
 Refreshes every 30 seconds while the page is visible. Successful upstream results are cached at the Cloudflare edge for 30 seconds. Now-playing is shown only for Last.fm's explicit flag; otherwise the latest scrobble is labelled Last played. Failure clears the live status. The card links to Last.fm and explicitly attributes the source. No Spotify OAuth or Last.fm write permissions are needed.
+
+## Artwork filter
+
+Last.fm's track metadata has no artwork safety flag. The server returns only exact cover URLs reviewed and listed in `functions/_shared/approved-lastfm-artwork.js`. The widget shows a music note for unreviewed covers, including PARTYNEXTDOOR's P4, while keeping the track and artist visible. Review a new image before adding its URL and redeploy to update the list.

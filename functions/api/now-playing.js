@@ -1,3 +1,5 @@
+import { approvedLastFmArtwork } from '../_shared/approved-lastfm-artwork.js';
+
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }
@@ -7,12 +9,18 @@ const httpsUrl = value => {
   catch { return null; }
 };
 
+function approvedArtwork(images) {
+  if (!Array.isArray(images)) return null;
+  const match = images.findLast(image => approvedLastFmArtwork.has(httpsUrl(image?.['#text'])));
+  return match ? httpsUrl(match['#text']) : null;
+}
+
 export async function onRequestGet({ env, request, waitUntil }) {
   const key = env.LASTFM_API_KEY?.trim();
   const user = env.LASTFM_USERNAME?.trim();
   if (!key || !user) return json({ status: 'unavailable' }, 503);
   const cache = globalThis.caches?.default;
-  const cacheKey = new Request(new URL('/api/now-playing', request.url));
+  const cacheKey = new Request(new URL('/api/now-playing?artwork=reviewed-v1', request.url));
   if (cache) {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
@@ -31,7 +39,7 @@ export async function onRequestGet({ env, request, waitUntil }) {
       title: track.name,
       artist: typeof track.artist === 'string' ? track.artist : track.artist?.['#text'] || '',
       album: track.album?.['#text'] || '',
-      artwork: httpsUrl([...(track.image || [])].reverse().find(image => image['#text'])?.['#text']),
+      artwork: approvedArtwork(track.image),
       url: httpsUrl(track.url) || `https://www.last.fm/user/${encodeURIComponent(user)}`,
       profile: `https://www.last.fm/user/${encodeURIComponent(user)}`
     };

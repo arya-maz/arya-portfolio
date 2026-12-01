@@ -63,7 +63,9 @@
         this.querySelector('[data-title]')!.textContent = 'Music updates unavailable';
         this.querySelector('[data-artist]')!.textContent = 'View on Last.fm';
         this.querySelector<HTMLAnchorElement>('.track-link')!.href = 'https://www.last.fm/user/aryamaz';
-        this.querySelector<HTMLImageElement>('.artwork')!.hidden = true;
+        const art = this.querySelector<HTMLImageElement>('.artwork')!;
+        art.hidden = true;
+        art.removeAttribute('src');
       } finally {
         clearTimeout(timeout);
         this.active = false;

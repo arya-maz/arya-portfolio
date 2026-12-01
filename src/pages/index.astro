@@ -8,7 +8,7 @@ const nameWords = name.split(' ').map(word => Array.from(word, letter => ({ lett
 <Layout title="Home" page="Home">
   <h1 class="home-heading">
     <span class="sr-only">{name}</span>
-    <span class="name-field" aria-hidden="true">
+    <span class="title-field name-field" aria-hidden="true">
       {nameWords.map((word, wordIndex) => <>
         <span class="name-word">{word.map(({ letter, index }) =>
           <span
@@ -57,13 +57,7 @@ const nameWords = name.split(' ').map(word => Array.from(word, letter => ({ lett
   .home-heading { text-align: center; }
 
   .name-field {
-    display: inline-block;
-    max-width: 100%;
     padding: clamp(12px, 2vw, 24px) clamp(10px, 3.5vw, 44px);
-    border: 1px solid var(--line-bright);
-    border-radius: var(--radius-control);
-    background: var(--surface-deep);
-    box-shadow: inset 0 2px 7px rgb(0 0 0 / 26%);
   }
 
   .name-word { white-space: nowrap; }

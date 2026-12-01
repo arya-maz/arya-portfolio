@@ -38,7 +38,7 @@ const projects = [
             : <img src={project.image} alt={project.alt} width="720" height="360" loading="lazy" />}
         </div>
         <div class="row-copy">
-          <h2>{project.title}</h2>
+          <h2><span class="title-field">{project.title}</span></h2>
           {project.description.map(paragraph => <p>{paragraph}</p>)}
           {project.github && <a class="project-link" href={project.github} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>}
         </div>

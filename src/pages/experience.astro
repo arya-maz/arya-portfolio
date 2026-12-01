@@ -7,6 +7,22 @@ import PageHeading from '../components/PageHeading.astro';
 // Add each responsibility or achievement as a string in accomplishments.
 const experiences = [
   {
+    company: 'RP Tech',
+    website: 'https://redpaladin.com/',
+    role: 'IT Helpdesk Analyst',
+    startDate: 'November 2026',
+    endDate: 'Present',
+    location: 'Bridgewater, NJ',
+    logo: '/images/companies/rp_logo.png',
+    logoAlt: 'RP Tech logo',
+    accomplishments: [
+      'Troubleshot hardware issues for dozens of clients via effective and direct communication skills.',
+      'Led account provisioning for clients within Microsoft Office 365 and Google Workspace applications, such as Outlook, Teams, and Google Drive.',
+      'Completed and tracked ticketing progress via ConnectWise to maintain organized internal and external documentation.',
+      'Engaged in RMM operations using ConnectWise Automate to remotely troubleshoot client devices.',
+    ],
+  },
+  {
     company: 'B The Cause',
     website: 'https://bthecause.com/',
     role: 'Full-Stack Developer',
@@ -64,7 +80,7 @@ const experiences = [
           <a class="company-link" href={experience.website} target="_blank" rel="noopener noreferrer">Visit company site ↗</a>
         </div>
         <div class="row-copy">
-          <div class="experience-heading"><h2>{experience.company} · {experience.role}</h2></div>
+          <div class="experience-heading"><h2><span class="title-field">{experience.company} · {experience.role}</span></h2></div>
           <div class="experience-copy">
             <p class="experience-dates">{experience.startDate} – {experience.endDate}{experience.location && ` · ${experience.location}`}</p>
             {experience.accomplishments.length > 0 && <ul>{experience.accomplishments.map(item => <li>{item}</li>)}</ul>}
